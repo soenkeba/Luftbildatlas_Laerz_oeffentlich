@@ -68,6 +68,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 /* Layer rows */
 .row{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;position:relative}
 .row.sel{background:var(--sel)}
+.vorgruppe{margin-top:6px}
+.vorgruppe summary{cursor:pointer;padding:8px;font-weight:500;font-size:13px}
 .row label{display:flex;flex-direction:column;min-width:0;cursor:pointer}
 .row .nm{font-weight:500;font-size:13px}
 .row .sub{color:var(--muted);font-size:11px;font-family:var(--f-mono)}
@@ -157,10 +159,11 @@ table.q td:first-child,table.q th:first-child{text-align:left}
     <div class="phead">
       <h1>Luftbildatlas Lärz <button class="mob-reset" id="mob_reset" title="Heute + Grundst&uuml;cke">&loz;</button></h1>
       <div class="pull-hint">Antippen f&uuml;r Ebenen und Einstellungen &darr;</div>
-      <p>Ehemaliger Fliegerhorst Lärz (heute Müritz Airpark) &ndash; historische und aktuelle Karten im Vergleich. Luftaufklärung von Mai 1944 bis 11.04.1945, Luftbilder 1953 und 1991, Messtischblatt, Geländemodell, basemap.de und Satellitenbilder. ETRS89 / UTM 33N.</p>
+      <p>Ehemaliger Fliegerhorst Lärz (heute Müritz Airpark) &ndash; historische und aktuelle Karten im Vergleich. Luftbilder von Mai 1944 bis heute, Messtischblatt, DDR-Karte, Gel&auml;ndemodell und Satellitenbilder. ETRS89 / UTM 33N.</p>
+      <p><b>Nur f&uuml;r den Gebrauch im Airpark und f&uuml;r historische Zwecke. Link, Bilder und Exporte bitte nicht weitergeben.</b></p>
     </div>
     <div class="pbody">
-      <div class="sec"><h2>Ebenen</h2><div id="layers"></div></div>
+      <div class="sec"><h2>Ebenen</h2><div id="layers"></div><p class="note" id="scaninfo">Die hochaufgelösten Luftbilder erscheinen nur mit dem Airpark-Link.</p></div>
       <div class="sec" id="privsec" hidden>
         <h2>Airpark intern</h2>
         <form id="privform" class="btns">
@@ -187,36 +190,38 @@ table.q td:first-child,table.q th:first-child{text-align:left}
         <h2>Voreinstellungen</h2>
         <div class="btns">
           <button class="b pri" data-preset="heute">Heute + Grundst&uuml;cke</button>
-          <button class="b" data-preset="1945">1945 &uuml;ber heute</button>
-          <button class="b" data-preset="1945alk">1945 + Grundst&uuml;cke</button>
+          <button class="b" data-preset="1944">28.05.1944</button>
+          <button class="b" data-preset="1945vor">08.04.1945 (vor dem Angriff)</button>
+          <button class="b" data-preset="1945">11.04.1945 (nach dem Angriff)</button>
+          <button class="b" data-preset="1945alk">11.04.1945 + Grundst&uuml;cke</button>
+          <button class="b" data-preset="vornach">Vor / nach dem Angriff</button>
           <button class="b" data-preset="1953">1945 gegen 1953</button>
-          <button class="b" data-preset="1944">Mai 1944 &uuml;ber heute</button>
-          <button class="b" data-preset="vornach">Vor / nach 10.04.1945</button>
-          <button class="b" data-preset="1991">1991 (Wende)</button>
-          <button class="b" data-preset="1991h">1991 &uuml;ber heute</button>
-          <button class="b" data-preset="ddr">DDR-Karte + 1945</button>
-          <button class="b" data-preset="messtisch">Messtischblatt + 1945</button>
+          <button class="b" data-preset="1990" data-nurscan hidden>1990</button>
+          <button class="b" data-preset="1991">1991</button>
+          <button class="b" data-preset="1995" data-nurscan hidden>1995</button>
+          <button class="b" data-preset="messtisch">Messtischblatt &uuml;ber 1945</button>
           <button class="b" data-preset="messtischh">Messtischblatt &uuml;ber heute</button>
-          <button class="b" data-preset="relief">Gel&auml;ndemodell + 1945</button>
-          <button class="b" data-preset="reliefh">Gel&auml;ndemodell + heute</button>
+          <button class="b" data-preset="ddr">DDR-Karte &uuml;ber heute</button>
+          <button class="b" data-preset="relief">Gel&auml;nde &uuml;ber 1945</button>
+          <button class="b" data-preset="reliefh">Gel&auml;nde &uuml;ber heute</button>
           <button class="b" data-preset="topo">Topo + Grundst&uuml;cke</button>
           <button class="b" data-preset="google">Google Satellite</button>
-          <button class="b" data-preset="alle1945">Alle Ebenen 1945</button>
         </div>
       </div>
       <div class="sec">
         <h2>Anleitung</h2>
         <div class="note" style="line-height:1.6">
           <b>Karte bewegen</b> &ndash; Maus ziehen oder mit zwei Fingern wischen. Mausrad oder Pinch zum Zoomen.<br>
-          <b>Ebenen</b> &ndash; Im Abschnitt oben k&ouml;nnen Kartenebenen per Checkbox ein- und ausgeblendet werden. Der Schieberegler steuert die Durchsichtigkeit. &Uuml;ber <b>&uarr;&darr;</b> &auml;ndern Sie die Zeichenreihenfolge, &uuml;ber <b>i</b> sehen Sie die Herkunft der Daten.<br>
-          <b>Anpassen</b> &ndash; Bei einigen Ebenen (1945, 1953, 1991) kann die Position manuell korrigiert werden: Klicken Sie &bdquo;Anpassen&ldquo; und verschieben Sie mit den Reglern oder Pfeiltasten.<br>
+          <b>Ebenen</b> &ndash; Im Abschnitt oben k&ouml;nnen Kartenebenen per Checkbox ein- und ausgeblendet werden. Der Schieberegler steuert die Durchsichtigkeit. &Uuml;ber <b>&uarr;&darr;</b> &auml;ndern Sie die Zeichenreihenfolge, &uuml;ber <b>i</b> sehen Sie die Herkunft der Daten. Die Liste ist geordnet: oben Kataster, Gel&auml;nde und alte Karten, dann die Luftbilder nach Datum, unten heutige Karten und Luftbilder. Was weiter oben steht, liegt auf der Karte vorn.<br>
+          <b>Hochaufgel&ouml;ste Scans</b> &ndash; Erscheinen nur mit dem Airpark-Link. Das Ger&auml;t merkt sich den Zugang. Kleinere Vorschaubilder derselben Tage stehen dann unten in der Gruppe &bdquo;Vorschauen&ldquo;.<br>
+          <b>Anpassen</b> &ndash; Bei einigen Ebenen (alle Luftbilder au&szlig;er dem heutigen) kann die Position manuell korrigiert werden: Klicken Sie &bdquo;Anpassen&ldquo; und verschieben Sie mit den Reglern oder Pfeiltasten.<br>
           <b>Messen</b> &ndash; Klicken Sie &bdquo;Messen&ldquo; in der Werkzeugleiste (oder Taste <b>M</b>). Klicken Sie auf die Karte um Messpunkte zu setzen &ndash; die Entfernung zwischen den Punkten wird in Metern angezeigt. Doppelklick beendet die Messung.<br>
           <b>Markieren</b> &ndash; Klicken Sie &bdquo;Markieren&ldquo; (oder Taste <b>P</b>) und setzen Sie Punkte auf der Karte. Die UTM-Koordinaten werden am Punkt angezeigt.<br>
           <b>Standort</b> &ndash; Schaltet den blauen GPS-Punkt ein und zentriert die Karte einmal darauf. Nochmal tippen springt zur&uuml;ck zum Punkt; ist die Karte schon dort, schaltet das Tippen den Standort aus.<br>
           <b>Voreinstellungen</b> &ndash; Die Kn&ouml;pfe oben schalten schnell zwischen n&uuml;tzlichen Ebenen-Kombinationen um.<br>
           <b>Sitzung speichern</b> &ndash; Unter &bdquo;Sitzung speichern&ldquo; k&ouml;nnen Sie alle Einstellungen, Messungen und Marker als JSON-Datei herunterladen und sp&auml;ter oder auf einem anderen Ger&auml;t wiederherstellen.<br>
           <b>Bild-Export</b> &ndash; Speichert den aktuellen Kartenausschnitt als PNG oder JPG. Google Satellite ist in der Datei nicht enthalten.<br>
-          <b>Taste H</b> &ndash; Gedr&uuml;ckt halten blendet die 1945er Bilder kurz aus, um die darunterliegende Ebene zu sehen.<br>
+          <b>Taste H</b> &ndash; Gedr&uuml;ckt halten blendet das Luftbild vom 11.04.1945 kurz aus, um die darunterliegende Ebene zu sehen.<br>
           <b>Escape</b> &ndash; Bricht die aktuelle Messung ab oder schlie&szlig;t das Anpassen-Fenster.
         </div>
       </div>
@@ -226,7 +231,7 @@ table.q td:first-child,table.q th:first-child{text-align:left}
           <button class="b" id="exp_png">PNG speichern</button>
           <button class="b" id="exp_jpg">JPG speichern</button>
         </div>
-        <p class="note">Exportiert den aktuellen Kartenausschnitt mit den sichtbaren Ebenen und Messungen. Google Satellite ist in der Datei nicht enthalten.</p>
+        <p class="note">Exportiert den aktuellen Kartenausschnitt mit den sichtbaren Ebenen und Messungen. Google Satellite ist in der Datei nicht enthalten. Exporte sind nur f&uuml;r den Gebrauch im Airpark und f&uuml;r historische Zwecke bestimmt, bitte nicht weitergeben.</p>
       </div>
       <div class="sec">
         <h2>Sitzung speichern / laden</h2>
@@ -247,22 +252,23 @@ table.q td:first-child,table.q th:first-child{text-align:left}
         </div>
         <input type="file" id="sess_file" accept=".json,application/json" hidden>
         <textarea id="exportbox" hidden readonly style="width:100%;height:60px;margin-top:6px;font-family:var(--f-mono);font-size:11px"></textarea>
-        <p class="note" style="margin-top:6px">Die JSON-Datei enth&auml;lt nur Einstellungen, keine Bilddaten. Sie kann an andere Personen weitergegeben werden &ndash; diese ben&ouml;tigen lediglich den gleichen Atlas.</p>
+        <p class="note" style="margin-top:6px">Die JSON-Datei enth&auml;lt nur Einstellungen, keine Bilddaten. Andere Airpark-Nutzer k&ouml;nnen sie in ihrem Atlas laden.</p>
       </div>
       <div class="sec">
         <h2>Genauigkeit</h2>
         <table class="q">
           <tr><th>Bild</th><th>Passpunkte</th><th>Restfehler</th><th>m/px</th></tr>
-          <tr><td colspan="4"><i>Hochaufgel&ouml;ste Scans (NCAP)</i></td></tr>
+          <tr><td colspan="4"><i>Hochaufgel&ouml;ste Scans (NCAP, nur mit Airpark-Link)</i></td></tr>
           <tr><td>3054</td><td>71 + Verkn.</td><td>1,8 m</td><td>0,195</td></tr>
           <tr><td>4071</td><td>29 + Verkn.</td><td>2,9 m</td><td>0,183</td></tr>
           <tr><td>4053</td><td>105 + 1280</td><td>2,5 m</td><td>0,194</td></tr>
+          <tr><td colspan="4"><i>Vollscans (LAiV M-V, nur mit Airpark-Link)</i></td></tr>
+          <tr><td>1944/45</td><td>wie Vorschau</td><td>wie Vorschau</td><td>0,15&ndash;0,4</td></tr>
+          <tr><td>26.08.90</td><td>718&ndash;1050 je Bild</td><td>2,4 m</td><td>0,5</td></tr>
+          <tr><td>23.04.95</td><td>426</td><td>3,1 m</td><td>0,4</td></tr>
           <tr><td colspan="4"><i>Vorschauen (LAiV M-V)</i></td></tr>
           <tr><td>10.05.44</td><td>34&ndash;87 je Bild</td><td>1&ndash;6 m</td><td>~2</td></tr>
           <tr><td>28.05.44</td><td>56&ndash;159 je Bild</td><td>2&ndash;5 m</td><td>~1,8</td></tr>
-          <tr><td>04.08.44</td><td>49</td><td>~20 m</td><td>~9</td></tr>
-          <tr><td>13.09.44</td><td>40</td><td>~25 m</td><td>~8</td></tr>
-          <tr><td>24.12.44</td><td>92</td><td>~10 m</td><td>~7</td></tr>
           <tr><td>08.04.45</td><td>24&ndash;204 je Bild</td><td>1&ndash;3 m</td><td>~1,7</td></tr>
           <tr><td>11.04.45</td><td>bis 78 je Bild</td><td>1&ndash;2 m</td><td>~0,8</td></tr>
         </table>
@@ -288,7 +294,8 @@ table.q td:first-child,table.q th:first-child{text-align:left}
           Nach der Installation &ouml;ffnet sich der Atlas im Vollbild mit dem M&uuml;ritz-Airpark-Icon. GPS-Standort funktioniert auch in der App-Version.
         </div>
       </div>
-      <div class="sec note">Quellen: NCAP (US7/0094/C, Frames 3054, 4053, 4071; &copy; National Collection of Aerial Photography) &middot; DOP, DOP 1953, DOP 1991, ALKIS, TK25, DTK25, DGM &copy; GeoBasis-DE/M-V (CC BY 4.0) &middot; Historische Luftbilder 1944 und 08.04.1945: LAiV M-V, &copy; GeoBasis-DE/MV 2026, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (Quelle verändert: entzerrt und mosaikiert) &middot; TopPlusOpen, Sentinel-2 &copy; BKG (dl-de/by-2-0) &middot; basemap.de &copy; BKG / OSM-Mitwirkende &middot; Google Satellite &copy; Google. Keine Kampfmittelauskunft &ndash; für Bauvorhaben gilt allein die Auskunft des MBD M-V (LPBK M-V).</div>
+      <div class="sec note"><b>Nutzung:</b> Nur f&uuml;r den Gebrauch im Airpark und f&uuml;r historische Zwecke. Link, Bilder und Exporte bitte nicht weitergeben.</div>
+      <div class="sec note">Quellen: NCAP (US7/0094/C, Frames 3054, 4053, 4071; &copy; National Collection of Aerial Photography) &middot; Luftbild-Vollscans 1944, 1945, 1990, 1995: &copy; GeoBasis-DE/M-V 2026 &middot; DOP, DOP 1953, DOP 1991, ALKIS, TK25, DTK25, DGM &copy; GeoBasis-DE/M-V (CC BY 4.0) &middot; Historische Luftbilder 1944 und 08.04.1945: LAiV M-V, &copy; GeoBasis-DE/MV 2026, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (Quelle verändert: entzerrt und mosaikiert) &middot; TopPlusOpen, Sentinel-2 &copy; BKG (dl-de/by-2-0) &middot; basemap.de &copy; BKG / OSM-Mitwirkende &middot; Google Satellite &copy; Google. Keine Kampfmittelauskunft &ndash; für Bauvorhaben gilt allein die Auskunft des MBD M-V (LPBK M-V).</div>
       <div class="sec note" style="margin-top:8px;border-top:1px solid var(--line);padding-top:8px">Erstellt von soenke.bartling@gmail.com mit Claude, Cursor und Grok.</div>
     </div>
   </aside>
@@ -394,22 +401,10 @@ const LAYERS=[
    desc:'Luftaufklärung vom 10.05.1944 (Flug 44_080, Bilder 2027-2031 und 44_082 Bild 1027). Die Bilder zeigen den Norden und Osten des Gebiets, stark im Dunst. <b>Vorschau</b> (frei verfügbar, kein Vollscan), ca. 2 m/px. Gemeinsamer Blockausgleich aller Bilder; Nachbarbilder liegen meist 1-4 m auseinander, gegen DOP 1953 meist 3 m. Quelle: © GeoBasis-DE/MV 2026, CC BY 4.0 (Quelle verändert).'},
   {id:'lb440528',name:'Luftbild 28.05.1944',sub:'US 7GR 1619, LAiV M-V, Vorschau',src:'luftbild_1944-05-28.webp',kind:'full',on:false,op:1,adj:true,sw:'#8d6e63',
    desc:'Amerikanische Luftaufklärung vom 28.05.1944 (US 7th Photo Group, Sortie 1619), knapp ein Jahr vor dem Angriff vom 10.04.1945. Schon damals viele Bombentrichter um Hallen und Kanal. Mosaik aus 16 Bildern (Flug 44_186), <b>Vorschau</b> (frei verfügbar, kein Vollscan), ca. 1,8 m/px. Deckt rund 80 % des Gesamtgebiets, im Nordwesten fehlt ein Teil. Gemeinsamer Blockausgleich aller Bilder; Nachbarbilder liegen meist 1-4 m auseinander, gegen DOP 1953 meist 2-4 m. Quelle: © GeoBasis-DE/MV 2026, CC BY 4.0 (Quelle verändert).'},
-  {id:'lb440804',name:'Luftbild 04.08.1944',sub:'LAiV M-V, Vorschau, kleiner Maßstab',src:'luftbild_1944-08-04.webp',kind:'full',on:false,op:1,adj:true,sw:'#795548',
-   desc:'Luftaufklärung vom 04.08.1944 (Flug 44_023, Bild 7005). Kleinmaßstäbige Übersichtsaufnahme, ein Bild deckt rund 14 km ab. <b>Vorschau</b> (frei verfügbar, kein Vollscan), nur ca. 9 m/px, für Details zu grob. 49 Passpunkte gegen DOP 1953. Lage etwa ±20 m, also rund 2 Pixel. Quelle: © GeoBasis-DE/MV 2026, CC BY 4.0 (Quelle verändert).'},
-  {id:'lb440913',name:'Luftbild 13.09.1944',sub:'LAiV M-V, Vorschau, kleiner Maßstab',src:'luftbild_1944-09-13.webp',kind:'full',on:false,op:1,adj:true,sw:'#8d6e63',
-   desc:'Luftaufklärung vom 13.09.1944 (Flug 44_090, Bild 8016). Kleinmaßstäbige Übersichtsaufnahme, ein Bild deckt rund 14 km ab; die SW-NO-Bahn ist im Bau. <b>Vorschau</b> (frei verfügbar, kein Vollscan), nur ca. 8 m/px, dunstig. 40 Passpunkte gegen DOP 1953. Lage nur grob nachprüfbar, etwa ±25 m. Quelle: © GeoBasis-DE/MV 2026, CC BY 4.0 (Quelle verändert).'},
-  {id:'lb441224',name:'Luftbild 24.12.1944',sub:'LAiV M-V, Vorschau, kleiner Maßstab',src:'luftbild_1944-12-24.webp',kind:'full',on:false,op:1,adj:true,sw:'#bcaaa4',
-   desc:'Luftaufklärung vom 24.12.1944 (Flug 44_009, Bild 7023). Kleinmaßstäbig, ein Bild deckt rund 10 km ab; die SW-NO-Bahn ist im Bau. <b>Vorschau</b> (frei verfügbar, kein Vollscan), ca. 7 m/px. 92 Passpunkte gegen DOP 1953. Lage etwa ±10 m. Quelle: © GeoBasis-DE/MV 2026, CC BY 4.0 (Quelle verändert).'},
   {id:'lb450408',name:'Luftbild 08.04.1945',sub:'RAF 106G/5234, LAiV M-V, Vorschau',src:'luftbild_1945-04-08.webp',kind:'full',on:false,op:1,adj:true,sw:'#a1887f',
    desc:'Britische Luftaufklärung vom 08.04.1945 (RAF 106G/5234), zwei Tage vor dem Angriff der 8th Air Force am 10.04.1945. Deckt das ganze Gebiet einschließlich Fusion-Gelände. Mosaik aus 42 Bildern (Flüge 45_011 und 45_012), <b>Vorschau</b> (frei verfügbar, kein Vollscan), ca. 1,7 m/px. Gemeinsamer Blockausgleich aller Bilder mit den NCAP-Frames und DOP 1953; Nachbarbilder liegen meist 1-3 m auseinander, gegen DOP 1953 meist 2-4 m. Quelle: © GeoBasis-DE/MV 2026, CC BY 4.0 (Quelle verändert).'},
   {id:'lb450411',name:'Luftbild 11.04.1945 (Vorschau)',sub:'US7/0094/C, LAiV M-V, Vorschau',src:'luftbild_1945-04-11.webp',kind:'full',on:false,op:1,adj:true,sw:'#b39ddb',
    desc:'Luftaufklärung vom 11.04.1945, ein Tag nach dem Angriff der 8th Air Force. Mosaik aus 23 Vorschaubildern (Flüge 45_149 und 45_150), deckt rund 88 % des Gesamtgebiets einschließlich Fusion-Gelände. Es ergänzt die drei hochaufgelösten Frames dort, wo diese nicht hinreichen. <b>Vorschau</b> (frei verfügbar, kein Vollscan), ca. 0,8 m/px. Gemeinsamer Blockausgleich aller Bilder mit den NCAP-Frames und DOP 1953; Nachbarbilder liegen meist 1-3 m auseinander, gegen DOP 1953 meist 1-4 m. Quelle: © GeoBasis-DE/MV 2026, CC BY 4.0 (Quelle verändert).'},
-  {id:'3054',name:'11.04.1945 - Frame 3054',sub:'US7/0094/C, NCAP hochaufgelöst',src:'f3054.jpg',kind:'frame',on:false,op:.85,adj:true,sw:'#d070d0',
-   desc:'Luftaufklärung vom 11.04.1945 (einen Tag nach dem Angriff der 8th Air Force), Frame 3054. Georeferenziert per automatischer Bildkorrelation gegen DOP 1953 an 71 Passpunkten + Verknüpfungspunkte zu Frame 4071. Projektiv entzerrt (RANSAC). Restfehler 1,8 m, 0,195 m/px im Original. <b>Hochaufgelöster Vollscan</b> (NCAP, gekauft). Quelle: NCAP.'},
-  {id:'4071',name:'11.04.1945 - Frame 4071',sub:'US7/0094/C, NCAP hochaufgelöst',src:'f4071.jpg',kind:'frame',on:false,op:.85,adj:true,sw:'#e0b000',
-   desc:'Luftaufklärung vom 11.04.1945, Frame 4071 (zentrales Bild). 29 Passpunkte gegen DOP 1953 + Verknüpfungspunkte zu Frames 3054 und 4053. Projektiv entzerrt. Restfehler 2,9 m, 0,183 m/px. <b>Hochaufgelöster Vollscan</b> (NCAP, gekauft). Quelle: NCAP.'},
-  {id:'4053',name:'11.04.1945 - Frame 4053',sub:'US7/0094/C, NCAP hochaufgelöst',src:'f4053.jpg',kind:'frame',on:false,op:.85,adj:true,sw:'#30b070',
-   desc:'Luftaufklärung vom 11.04.1945, Frame 4053. 105 Passpunkte + 1.280 Verknüpfungspunkte zu Frame 4071. Projektiv entzerrt. Restfehler 2,5 m, 0,194 m/px. <b>Hochaufgelöster Vollscan</b> (NCAP, gekauft). Quelle: NCAP.'},
   {id:'tk25ddr',name:'TK25 DDR-Ausgabe',sub:'1981-1987',src:'tk25_ddr.jpg',kind:'full',on:false,op:1,adj:false,sw:'#b71c1c',
    desc:'Topographische Karte 1:25.000, DDR-Ausgabe (Ausgabestaat), Aufnahmen 1981-1987. Zeigt den Flugplatz als militärisches Sperrgebiet der NVA/GSSD. Quelle: GeoBasis-DE/M-V (CC BY 4.0).'},
   {id:'tk25m',name:'Messtischblatt',sub:'1877-1943',src:'tk25_messtisch.jpg',kind:'full',on:false,op:1,adj:false,sw:'#5d4037',
@@ -421,17 +416,63 @@ const LAYERS=[
 ];
 function restoreState(L){const s=store[L.id];if(s){L.on=s.on??L.on;L.op=s.op??L.op;L.a=s.a}L.a=L.a||{dx:0,dy:0,rot:0,sc:100};
   if(L.kind==='frame'&&!L.f)L.f=D.frames[L.id]}
-function sortByStoredOrder(){const ord=store._order;if(!Array.isArray(ord))return;
-  LAYERS.sort((a,b)=>{const ai=ord.indexOf(a.id),bi=ord.indexOf(b.id);return(ai===-1?999:ai)-(bi===-1?999:bi)})}
+// Zeichenreihenfolge von unten nach oben; in der Liste steht sie umgekehrt: Kataster und alte Karten, Luftbilder nach Datum, heutige Karten
+const ORDNUNG=['google','heute','s2_2024','s2_2022','s2_2020','s2_2018','osm','topo','dtk25','s950423','1991','s900826','1953',
+  'lb450411','s450411','lb450408','s450408','lb440528','s440528','lb440510','tk25ddr','tk25m','dgm','alkis'],ORDV=2;
+function sortByStoredOrder(){
+  // Selbst sortierte Reihenfolge gilt nur, wenn sie zur aktuellen Ebenenliste gehört (ORDV); fehlende Ebenen kommen an ihren Standardplatz
+  const ord=Array.isArray(store._order)&&store._ordV===ORDV?[...store._order]:[...ORDNUNG];
+  ORDNUNG.forEach((id,i)=>{if(ord.includes(id))return;
+    let v=i-1;while(v>=0&&!ord.includes(ORDNUNG[v]))v--;ord.splice(v<0?0:ord.indexOf(ORDNUNG[v])+1,0,id)});
+  const platz=L=>{const k=ord.indexOf(L.id);return k<0?ord.indexOf('alkis')-.5:k};  // interne Ebenen unter ALKIS
+  LAYERS.sort((a,b)=>platz(a)-platz(b))}
 LAYERS.forEach(restoreState);
 try{sortByStoredOrder()}catch(e){}
 
 // ── Layer-DOM aufbauen ────────────────────────────────────────────────
 function centerOf(L){
   if(L.kind==='frame'){const f=L.f;return applyH(f.H,f.w/2,f.h/2)}
+  if(L.kind==='scan'){const f=L.teile[0];return applyH(f.H,f.w/2,f.h/2)}
   return[1200,1200];
 }
 let annoSvg;
+// ── Verschlüsselte Scans: je Bild eine Übersicht, darüber feine Kacheln im Sichtfenster ──
+const SCAN='luftbilder/';let scanKey=null;
+function scanAufbauen(L){
+  L._sk=[];
+  const neu=(f,x,y,w,h,pw,ph,datei,fein)=>{
+    // Jede Kachel bekommt die Homographie des Bildes, verschoben auf ihre Ecke und skaliert auf ihre Pixelgröße
+    const a=w/pw,b=h/ph,H=f.H.map(q=>[q[0]*a,q[1]*b,q[0]*x+q[1]*y+q[2]]);
+    const s=H[2][2],Hn=H.map(q=>q.map(v=>v/s));
+    const i=new Image();i.alt=L.name;i.hidden=true;i.draggable=false;
+    i.style.width=pw+'px';i.style.height=ph+'px';i.style.transform=frameMat(Hn);L.el.appendChild(i);
+    const e=[[0,0],[pw,0],[pw,ph],[0,ph]].map(p=>applyH(Hn,...p)),xs=e.map(p=>p[0]),ys=e.map(p=>p[1]);
+    L._sk.push({img:i,H:Hn,w:pw,h:ph,datei,fein,x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)});
+    return Math.hypot(e[1][0]-e[0][0],e[1][1]-e[0][1])/pw;
+  };
+  for(const f of L.teile){
+    const mpx=neu(f,0,0,f.w,f.h,f.ueb[0],f.ueb[1],f.ueb[2],0);
+    for(const[x,y,w,h,d]of f.k)neu(f,x,y,w,h,w,h,d,mpx);
+  }
+}
+async function scanLaden(k){
+  if(k.laedt||!scanKey)return;k.laedt=true;
+  try{
+    const r=await fetch(SCAN+k.datei);if(!r.ok)throw new Error('HTTP '+r.status);
+    k.img.src=URL.createObjectURL(new Blob([await privDecrypt(scanKey,await r.arrayBuffer())],{type:'image/webp'}));
+  }catch(e){setTimeout(()=>{k.laedt=false},5000);toast('Ein Bildteil konnte nicht geladen werden')}
+}
+function zeigeScan(L){
+  if(!L._sk||!L.on||!sichtBekannt)return;
+  // Verschobene oder gedrehte Ebenen: großzügiger Rand statt exakter Rechnung
+  const a=L.a||{dx:0,dy:0,rot:0,sc:100},rand=60+Math.abs(a.rot)*40+Math.abs(a.sc-100)*20;
+  const x0=-tx/z-a.dx-rand,y0=-ty/z-a.dy-rand,x1=(view.clientWidth-tx)/z-a.dx+rand,y1=(view.clientHeight-ty)/z-a.dy+rand;
+  for(const k of L._sk){
+    const sicht=k.x0<x1&&k.x1>x0&&k.y0<y1&&k.y1>y0&&(!k.fein||z*k.fein*(window.devicePixelRatio||1)>1.2);
+    if(sicht)scanLaden(k);
+    k.img.hidden=!sicht;
+  }
+}
 function makeLayerEl(L){
   const d=document.createElement('div');d.className='lyr'+(L.kind==='full'?' full':'');L.el=d;
   if(L.kind==='google'){L._loaded=false}
@@ -447,6 +488,7 @@ function makeLayerEl(L){
     i.style.width=f.w+'px';i.style.height=f.h+'px';i.style.transform=frameMat(f.H);
     const c=f.clip;i.style.clipPath=f.poly?`polygon(${f.poly.map(p=>p[0]+'px '+p[1]+'px').join(',')})`
       :`inset(${c[1]}px ${f.w-c[2]}px ${f.h-c[3]}px ${c[0]}px)`;d.appendChild(i);L._img=i}
+  if(L.kind==='scan')scanAufbauen(L);
   if(L.blend)d.style.mixBlendMode=L.blend;
   world.appendChild(d);
 }
@@ -470,7 +512,7 @@ function zeigeKacheln(L){
 function applyLayer(L){
   L.el.hidden=!L.on;L.el.style.opacity=L.op;
   if(L.on&&L._img&&!L._img.getAttribute('src'))L._img.src=L.src+(L.src.includes('?')||L.src.startsWith('data:')||L.src.startsWith('blob:')?'':'?v='+BILDSTAND);
-  zeigeKacheln(L);
+  zeigeKacheln(L);zeigeScan(L);if(inGruppe(L))gruppeZahl();
   if(L.kind==='google'&&L.on&&!L._loaded){buildGoogleTiles(L.el);L._loaded=true}
   if(L.adj){const a=L.a,[cx,cy]=centerOf(L);
     L.el.style.transformOrigin=`${cx}px ${cy}px`;
@@ -484,15 +526,26 @@ function rebuildLayerOrder(){
   // DOM-Reihenfolge in world und panel synchronisieren
   LAYERS.forEach(L=>world.appendChild(L.el));
   world.appendChild(annoSvg); // Annotations immer oben
-  LAYERS.slice().reverse().forEach(L=>host.appendChild(L.row));
+  LAYERS.slice().reverse().forEach(L=>(inGruppe(L)?vorGruppe:host).appendChild(L.row));
+  if(vorGruppe)host.appendChild(vorGruppe);
 }
+// Mit Airpark-Link: Vorschaubilder in eine zugeklappte Gruppe am Ende der Liste (scanInit legt sie an)
+let vorGruppe=null;
+const inGruppe=L=>!!vorGruppe&&L.id.startsWith('lb');
+function gruppeZahl(){if(!vorGruppe)return;
+  const n=LAYERS.filter(L=>inGruppe(L)&&L.on).length;
+  vorGruppe.firstElementChild.textContent='Vorschauen (größere Fläche)'+(n?' – '+n+' eingeschaltet':'')}
+function gruppeAnlegen(){
+  vorGruppe=document.createElement('details');vorGruppe.className='vorgruppe';
+  vorGruppe.appendChild(document.createElement('summary'));gruppeZahl()}
 function moveLayer(L,dir){
-  const i=LAYERS.indexOf(L),j=i+dir;
+  const i=LAYERS.indexOf(L);let j=i+dir;
+  while(LAYERS[j]&&inGruppe(LAYERS[j])!==inGruppe(L))j+=dir;  // nur mit Zeilen derselben Gruppe tauschen
   if(j<0||j>=LAYERS.length)return;
   [LAYERS[i],LAYERS[j]]=[LAYERS[j],LAYERS[i]];
   rebuildLayerOrder();persistOrder();toast(L.name+(dir>0?' nach oben':' nach unten'));
 }
-function persistOrder(){store._order=LAYERS.map(L=>L.id);save()}
+function persistOrder(){store._order=LAYERS.map(L=>L.id);store._ordV=ORDV;save()}
 
 function makeRow(L){
   const r=document.createElement('div');r.className='row';L.row=r;
@@ -543,7 +596,7 @@ dm.onclick=()=>setDrag(!dragLayer);
 // ── Karten-Navigation ─────────────────────────────────────────────────
 function render(){
   world.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;
-  sichtBekannt=true;LAYERS.forEach(zeigeKacheln);
+  sichtBekannt=true;LAYERS.forEach(zeigeKacheln);LAYERS.forEach(zeigeScan);
   const target=view.clientWidth/6/z;const nice=[1,2,5,10,20,25,50,100,200,250,500,1000];let m=nice[0];for(const n of nice)if(n<=target)m=n;
   document.getElementById('scalebar').style.width=(m*z)+'px';document.getElementById('scalelbl').textContent=m+' m';
   renderAnnotations();
@@ -603,7 +656,7 @@ view.addEventListener('dblclick',e=>{if(tool==='measure'&&curMeasure.length>=2){
 window.addEventListener('resize',render);
 
 // ── Tastatur ──────────────────────────────────────────────────────────
-const frames45=()=>LAYERS.filter(L=>L.kind==='frame'&&!L.privat);let hHeld=false;
+const frames45=()=>LAYERS.filter(L=>['s450411','lb450411'].includes(L.id));let hHeld=false;
 window.addEventListener('keydown',e=>{
   if(e.target.matches('input,textarea'))return;
   if(e.key==='h'||e.key==='H'){if(!hHeld){hHeld=true;frames45().forEach(L=>L.el.hidden=true)}}
@@ -685,33 +738,35 @@ document.getElementById('t_clear').onclick=()=>{measures=[];curMeasure=[];marker
 // ── Presets ───────────────────────────────────────────────────────────
 const off=id=>[0],on=(id,op)=>[1,op];
 const allOff=Object.fromEntries(LAYERS.map(L=>[L.id,[0]]));
-const f45={...allOff,'3054':[1,.85],'4071':[1,.85],'4053':[1,.85]};
+// Die Ebenen s… (Scans) gibt es nur mit Airpark-Link; ohne ihn springt die Vorschau lb… ein (siehe applyPreset)
 const PRE={
  // Heute
  'heute':   {...allOff,heute:[1,1],alkis:[1,1]},
  'topo':    {...allOff,topo:[1,1],alkis:[1,.6]},
  'google':  {...allOff,google:[1,1],alkis:[1,.7]},
- // 1945 Kombinationen
- '1945':    {...f45,heute:[1,1]},
- '1945alk': {...f45,heute:[1,1],alkis:[1,.8]},
- '1953':    {...allOff,'1953':[1,1],'3054':[1,.6],'4071':[1,.6],'4053':[1,.6]},
- '1944':    {...allOff,heute:[1,1],lb440528:[1,.85]},
- 'vornach': {...f45,lb450408:[1,1]},
- // Historisch
- '1991':    {...allOff,'1991':[1,1],'3054':[1,.5],'4071':[1,.5],'4053':[1,.5]},
- '1991h':   {...allOff,heute:[1,1],'1991':[1,.6]},
- 'ddr':     {...allOff,tk25ddr:[1,1],'3054':[1,.6],'4071':[1,.6],'4053':[1,.6]},
- 'messtisch':  {...allOff,tk25m:[1,1],'3054':[1,.65],'4071':[1,.65],'4053':[1,.65]},
+ // Luftbilder nach Datum
+ '1944':    {...allOff,heute:[1,1],s440528:[1,1]},
+ '1945vor': {...allOff,heute:[1,1],s450408:[1,1]},
+ '1945':    {...allOff,heute:[1,1],s450411:[1,1]},
+ '1945alk': {...allOff,heute:[1,1],s450411:[1,1],alkis:[1,.8]},
+ 'vornach': {...allOff,s450411:[1,1],s450408:[1,.5]},
+ '1953':    {...allOff,'1953':[1,1],s450411:[1,.6]},
+ '1990':    {...allOff,heute:[1,1],s900826:[1,1]},
+ '1991':    {...allOff,heute:[1,1],'1991':[1,1]},
+ '1995':    {...allOff,heute:[1,1],s950423:[1,1]},
+ // Karten und Gelände
+ 'messtisch':  {...allOff,s450411:[1,1],tk25m:[1,.5]},
  'messtischh': {...allOff,heute:[1,1],tk25m:[1,.5]},
- // Gelände
- 'relief':  {...allOff,dgm:[1,.8],'3054':[1,.7],'4071':[1,.7],'4053':[1,.7]},
- 'reliefh': {...allOff,heute:[1,1],dgm:[1,.5]},
- // Alles 1945
- 'alle1945':{...f45,heute:[1,1],'1953':[1,.3],alkis:[1,.5],dgm:[1,.3]}
+ 'ddr':     {...allOff,heute:[1,1],tk25ddr:[1,.6]},
+ 'relief':  {...allOff,s450411:[1,1],dgm:[1,.5]},
+ 'reliefh': {...allOff,heute:[1,1],dgm:[1,.5]}
 };
 // Interne Ebenen kommen in keinem Preset vor und werden ausgeschaltet
 function applyPreset(p){
-  LAYERS.forEach(L=>{const v=p[L.id]||(L.privat?[0]:null);if(!v)return;L.on=!!v[0];if(v[1]!=null)L.op=v[1];applyLayer(L);persist(L);
+  const da=id=>LAYERS.some(L=>L.id===id);p={...p};
+  for(const[scan,vorschau]of[['s440528','lb440528'],['s450408','lb450408'],['s450411','lb450411']])
+    if(p[scan]?.[0]&&!da(scan))p[vorschau]=p[scan];
+  LAYERS.forEach(L=>{const v=p[L.id]||(L.privat||L.kind==='scan'?[0]:null);if(!v)return;L.on=!!v[0];if(v[1]!=null)L.op=v[1];applyLayer(L);persist(L);
     L.row.querySelector('input[type=checkbox]').checked=L.on;L.row.querySelector('input[type=range]').value=L.op});
 }
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{applyPreset(PRE[b.dataset.preset]);toast(b.textContent)});
@@ -758,6 +813,11 @@ function exportImage(fmt){
       if(L.adj){const a=L.a,[cx,cy]=centerOf(L);ctx.translate(cx+a.dx,cy+a.dy);ctx.rotate(a.rot*Math.PI/180);ctx.scale(a.sc/100,a.sc/100);ctx.translate(-cx,-cy)}
       if(L._kac){for(const k of L._kac)if(!k.img.hidden&&k.img.getAttribute('src')&&k.img.complete)ctx.drawImage(k.img,k.x,k.y,k.s,k.s)}
       else if(L._img&&L._img.complete)ctx.drawImage(L._img,GEB.x0,GEB.y0,GEB.s,GEB.s);
+      ctx.restore();
+    }
+    if(L.kind==='scan'){
+      ctx.save();const a=L.a,[cx,cy]=centerOf(L);ctx.translate(cx+a.dx,cy+a.dy);ctx.rotate(a.rot*Math.PI/180);ctx.scale(a.sc/100,a.sc/100);ctx.translate(-cx,-cy);
+      for(const k of L._sk)if(!k.img.hidden&&k.img.getAttribute('src')&&k.img.complete)drawFrameProjective(ctx,k.img,k.H,[0,0,k.w,k.h]);
       ctx.restore();
     }
     if(L.kind==='frame'&&L._img&&L._img.complete){
@@ -828,7 +888,7 @@ function applySession(s){
     const ordered=Object.entries(s.ebenen).filter(([,v])=>v.order!==undefined).sort((a,b)=>a[1].order-b[1].order);
     if(ordered.length>0){
       const idOrder=ordered.map(([id])=>id);
-      LAYERS.sort((a,b)=>{const ai=idOrder.indexOf(a.id),bi=idOrder.indexOf(b.id);return(ai===-1?999:ai)-(bi===-1?999:bi)});
+      store._order=idOrder;store._ordV=ORDV;sortByStoredOrder();
       rebuildLayerOrder();persistOrder();
     }
   }
@@ -1003,6 +1063,50 @@ document.getElementById('privlock').onclick=()=>{
   location.reload();
 };
 privInit();
+
+// ── Luftbild-Scans mit Schlüssel aus dem Link ─────────────────────────
+// …/app/#k=<256-Bit-Schlüssel, base64url>. Der Teil hinter # wird nicht an den Server geschickt.
+// Verschlüsselt mit skripte/scans_verschluesseln.py (AES-256-GCM). Der Schlüssel wird auf dem Gerät gemerkt.
+const SCANKEY='laerz-atlas-luftbilder',scanInfo=document.getElementById('scaninfo');
+const linkKey=()=>new URLSearchParams(location.hash.slice(1)).get('k');
+async function scanInit(){
+  const ausLink=linkKey();let k=ausLink;
+  if(!k)try{k=localStorage.getItem(SCANKEY)}catch(e){}
+  if(!k||scanKey||!window.crypto?.subtle)return;
+  let idx;
+  try{const r=await fetch(SCAN+'index.json',{cache:'no-cache'});if(!r.ok)throw 0;idx=await r.json()}
+  catch(e){toast('Luftbild-Scans sind gerade nicht erreichbar');return}
+  let key,man;
+  try{
+    key=await crypto.subtle.importKey('raw',b64d(k.replace(/-/g,'+').replace(/_/g,'/')),'AES-GCM',false,['decrypt']);
+    man=JSON.parse(new TextDecoder().decode(await privDecrypt(key,b64d(idx.manifest))));
+  }catch(e){
+    if(!ausLink)try{localStorage.removeItem(SCANKEY)}catch(e){}
+    scanInfo.textContent='Der Schlüssel im Link ist ungültig oder abgelaufen. Bitte den aktuellen Airpark-Link verwenden.';
+    toast('Schlüssel passt nicht');return;
+  }
+  scanKey=key;
+  if(ausLink){
+    try{localStorage.setItem(SCANKEY,k)}catch(e){}
+    // iOS: Das Symbol auf dem Home-Bildschirm hat eigenen Speicher und muss den ganzen Link behalten, das Manifest würde ihn kürzen
+    if('standalone' in navigator)document.querySelector('link[rel=manifest]')?.remove();
+  }
+  const vor=LAYERS.findIndex(L=>L.id==='tk25ddr');let pos=vor<0?LAYERS.length:vor;
+  for(const e of man.ebenen){
+    const L={...e,kind:'scan',on:false,op:e.op??1,adj:true};
+    restoreState(L);LAYERS.splice(pos++,0,L);makeLayerEl(L);makeRow(L);applyLayer(L);
+  }
+  try{sortByStoredOrder()}catch(e){}
+  // Die Vorschau vom 11.04.1945 ist in der Scan-Ebene enthalten
+  const vi=LAYERS.findIndex(L=>L.id==='lb450411'),sc=LAYERS.find(L=>L.id==='s450411');
+  if(vi>=0&&sc){const[v]=LAYERS.splice(vi,1);v.el.remove();v.row.remove();
+    if(v.on&&!sc.on){sc.on=true;sc.op=v.op;sc.row.querySelector('input[type=checkbox]').checked=true;sc.row.querySelector('input[type=range]').value=v.op;applyLayer(sc);persist(sc)}}
+  document.querySelectorAll('[data-nurscan]').forEach(b=>b.hidden=false);
+  gruppeAnlegen();rebuildLayerOrder();
+  scanInfo.textContent=man.ebenen.length+' hochaufgelöste Ebenen sind freigeschaltet (in der Liste mit „Scan“). Bitte den Link und die Bilder nicht weitergeben.';
+}
+window.addEventListener('hashchange',scanInit);
+scanInit();
 
 // ── Toast & Start ─────────────────────────────────────────────────────
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}

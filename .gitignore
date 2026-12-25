@@ -8,3 +8,14 @@ vertraulich/
 app/airparkinternal/*
 !app/airparkinternal/index.json
 !app/airparkinternal/*.bin
+
+# Gekaufte Luftbilder (NCAP, LAiV): nur lokal. Ins Repo kommen nur die verschlüsselten Kacheln in app/luftbilder/
+app/f*.jpg
+rohdaten/ncap_hochaufloesend/
+georeferenziert/*.jpg
+*.tif
+
+# Zu grobe Vorschauen (7-9 m/px), seit Dezember 2026 nicht mehr im Atlas
+app/luftbild_1944-08-04.webp
+app/luftbild_1944-09-13.webp
+app/luftbild_1944-12-24.webp

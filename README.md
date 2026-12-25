@@ -27,12 +27,10 @@ python3 -m http.server 8080
 |---|---|---|---|
 | Luftbild 1991 | DOP CIR-Infrarot, GeoBasis-DE/M-V | 0,6 m/px | CC BY 4.0 |
 | Luftbild 1953 | DOP, GeoBasis-DE/M-V | 1,0 m/px | CC BY 4.0 |
-| 11.04.1945 Frames 3054, 4071, 4053 | NCAP, Sortie US7/0094/C, **hochaufgelöster Scan (gekauft)** | 0,18-0,20 m/px | (C) NCAP |
+| 11.04.1945 Frames 3054, 4071, 4053 (nur mit Airpark-Link) | NCAP, Sortie US7/0094/C, **hochaufgelöster Scan (gekauft)** | 0,18-0,20 m/px | (C) NCAP |
+| Scans 28.05.1944, 08.04.1945, 11.04.1945 Nord, 26.08.1990, 23.04.1995 (nur mit Airpark-Link) | LAiV M-V, 11 **Vollscans (gekauft)**, im Atlas in halber Scanauflösung | 0,15-0,5 m/px | (C) GeoBasis-DE/M-V 2026, AGNB |
 | Luftbild 11.04.1945 (Vorschau) | LAiV M-V, Flüge 45_149/45_150, Mosaik aus 23 **Vorschaubildern**, ergänzt die NCAP-Frames | ~0,8 m/px | CC BY 4.0 |
 | Luftbild 08.04.1945 | LAiV M-V, RAF 106G/5234, Mosaik aus 42 **Vorschaubildern** | ~1,7 m/px | CC BY 4.0 |
-| Luftbild 24.12.1944 | LAiV M-V, Flug 44_009, 1 **Vorschaubild**, kleiner Maßstab | ~7 m/px | CC BY 4.0 |
-| Luftbild 13.09.1944 | LAiV M-V, Flug 44_090, 1 **Vorschaubild**, kleiner Maßstab | ~8 m/px | CC BY 4.0 |
-| Luftbild 04.08.1944 | LAiV M-V, Flug 44_023, 1 **Vorschaubild**, kleiner Maßstab | ~9 m/px | CC BY 4.0 |
 | Luftbild 28.05.1944 | LAiV M-V, US 7GR Sortie 1619, Mosaik aus 16 **Vorschaubildern** | ~1,8 m/px | CC BY 4.0 |
 | Luftbild 10.05.1944 | LAiV M-V, Flüge 44_080/44_082, 6 **Vorschaubilder**, Norden und Osten des Gebiets | ~2 m/px | CC BY 4.0 |
 
@@ -81,11 +79,11 @@ Anschließend wurden die Bilder von 1945 und Mai 1944 in einem gemeinsamen Block
 
 ### Hochaufgelöste Scans: Bestand und Kosten
 
-Im Atlas sind nur die drei NCAP-Frames vom 11.04.1945 hochaufgelöst (0,18-0,20 m/px). Alle LAiV-Ebenen beruhen auf freien Vorschaubildern. Das LAiV nennt keine Scanauflösung. Wären seine Scans so groß wie die NCAP-Scans (rund 8000 px), wären sie etwa fünfmal feiner als die Vorschauen.
+Offen zugänglich sind im Atlas nur Vorschaubilder. Hochaufgelöst sind die drei NCAP-Frames und die 11 im Dezember 2026 gekauften LAiV-Scans (275 €, ohne Umsatzsteuer); beide gibt es nur mit dem Airpark-Link. Die LAiV-Scans haben 1800 dpi (13.000-18.000 px).
 
 **Bereits bezahlt:** 3 Scans bei der NCAP (3054, 4053, 4071) zu je 35 £, zusammen **105 £**. Die Frames decken den Airpark ganz ab, das Fusion-Gelände zu 62 % und das Gesamtgebiet zu 37 %.
 
-**Vorschlag für den Kauf beim LAiV M-V** (25 € netto je Bild, Mindestentgelt 60 € je Auftrag, Entgeltvorschrift ab 01.01.2026):
+**Gekauft beim LAiV M-V** (25 € netto je Bild, Mindestentgelt 60 € je Auftrag, Entgeltvorschrift ab 01.01.2026):
 
 | Stand | Bilder | Anzahl | Netto |
 |---|---|---:|---:|
@@ -94,7 +92,7 @@ Im Atlas sind nur die drei NCAP-Frames vom 11.04.1945 hochaufgelöst (0,18-0,20 
 | 28.05.1944 | 2008, 2009 | 2 | 50 € |
 | 26.08.1990 | 90_235_10_0012, 90_235_11_0037 | 2 | 50 € |
 | 23.04.1995 | 95_04_18_0993 | 1 | 25 € |
-| **Vorschlag** | | **11** | **275 €** (327,25 € brutto) |
+| **Summe** | | **11** | **275 €** |
 
 Optional: 11.04.1945 Ostteil (3075, 4055), 08.04.1945 Umland (3076, 3091), Übersichten 1944 (7023, 8016, 7005), 1999 und 2002 (je 1 Bild), zusammen 9 Bilder für 225 € netto. Den ganzen Katalog über dem Gesamtgebiet zu kaufen (130 Kriegs- und 125 Nachkriegsbilder), kostet 6.375 € netto und wiederholt meist dieselbe Fläche.
 
@@ -104,6 +102,17 @@ Mögliche Zuschläge und offene Punkte:
 - Die Entgeltvorschrift (Nr. 3.2.1) nennt die externe Nutzung als enthalten, die AGNB (Nr. 7.2.2) begrenzen Internet-Veröffentlichungen auf zehn Bilder mit je 1 Megapixel. Für Unterlizenzen fällt jährlich 100-300 % des Entgelts an (Nr. 3.2.3). Das ist vor dem Kauf mit dem LAiV zu klären.
 - Die NCAP nennt für Scans auf Bestellung derzeit 55 £ netto je Bild plus 4 £ je Filmdose, dazu eine Lizenz (nicht kommerzielle Website: 11 £ für 5 Jahre).
 - Orthophotos der Jahrgänge 1953, 1991 und ab 2002 sind über Download- und Darstellungsdienst des LAiV kostenlos (CC BY 4.0).
+
+### Verschlüsselte Scans (Airpark-Link)
+
+Die gekauften Scans liegen nur verschlüsselt im Repo (`app/luftbilder/`, AES-256-GCM). Der Atlas zeigt sie, wenn er mit dem Airpark-Link geöffnet wird; der Schlüssel steht im Link hinter `#` und wird nicht an den Server übertragen. Originale und Schlüssel bleiben lokal. Für den 11.04.1945 sind NCAP-Frames, LAiV-Scans und Vorschau zu einer Ebene zusammengefasst. Die übrigen Vorschaubilder stehen dann in einer zugeklappten Gruppe am Ende der Ebenenliste.
+
+```bash
+python3 skripte/scan_reg.py               # Scans einpassen -> georeferenz_parameter/LAiV_Scans_px_auf_Karte_m.json
+python3 skripte/scans_verschluesseln.py   # Kacheln erzeugen und verschlüsseln -> app/luftbilder/
+```
+
+Die Kriegsbilder übernehmen die Lage aus dem Blockausgleich der Vorschaubilder. Die Bilder von 1990 und 1995 sind gegen DOP 1991 eingepasst; an zurückgehaltenen Punkten liegt der Abstand im Median bei 2,3-3,1 m, im 90-%-Wert bei 6-9 m.
 
 ## Koordinatensystem
 
@@ -128,7 +137,7 @@ Benötigt nur `curl` und Python 3. Die WMS-Dienste sind frei zugänglich.
 - Punkte markieren mit UTM-Koordinaten
 - Koordinatenanzeige: UTM + WGS84 Lat/Lon
 - Export als PNG/JPG mit den sichtbaren Ebenen und Messungen (ohne Google Satellite)
-- Voreinstellungen: "1945 über heute", "1945 gegen 1953", "1991 (Wende)", "Messtischblatt + 1945"
+- Voreinstellungen: Luftbilder nach Datum, "Vor / nach dem Angriff", "1945 gegen 1953", "Messtischblatt über 1945"
 - Tastatur: H = 1945-Bilder ausblenden, M = Messen, P = Markieren, ESC = zurück
 
 ## Entstehung
@@ -138,5 +147,7 @@ Dieses Projekt entstand als Werkzeug zur Untersuchung der historischen Nutzung d
 Erstellt von soenke.bartling@gmail.com mit Claude, Cursor und Grok.
 
 ## Lizenz
+
+**Nutzung:** Nur für den Gebrauch im Airpark und für historische Zwecke. Airpark-Link, Bilder und Exporte nicht weitergeben.
 
 Der Code dieses Projekts ist frei verwendbar. Die eingebundenen Kartenbilder unterliegen den jeweiligen Lizenzen ihrer Anbieter (siehe Tabellen oben). Die 1945er Luftbilder stammen von NCAP (National Collection of Aerial Photography).

@@ -30,6 +30,7 @@ Die Skripte sind Arbeitsstand (Pfade relativ zum Arbeitsverzeichnis, Dateinamen 
 - Eine HTML-Datei, Daten (Homographien, Bildgrößen, Clip-Rechtecke) inline in `const D`. Bilder relativ (`f4071.jpg` usw. mit halber Auflösung).
 - Frames werden per CSS `matrix3d` aus der Homographie gezeichnet.
 - „Airpark intern": verschlüsselte Zusatzebenen in `app/airparkinternal/` (nur `index.json` + `*.bin` im Repo). Originale + `ebenen.json` lokal in `vertraulich/` (ignoriert), Verschlüsselung mit `skripte/verschluesseln.py`. Der Passwort-Bereich erscheint nur über `app/?airparkinternal` oder mit gemerktem Schlüssel; in README/UI der normalen Version nicht erwähnen.
+- Gekaufte Scans (NCAP, LAiV): verschlüsselte Kacheln in `app/luftbilder/`, Ebenen `kind:'scan'`. Schlüssel kommt aus dem Link (`app/#k=…`), liegt lokal in `vertraulich/luftbilder_schluessel.txt`; **nie committen oder in Doku/Commit-Texte schreiben**. Eigener Schlüssel, unabhängig von „Airpark intern". Klartext-Scans (`app/f*.jpg`, `rohdaten/ncap_hochaufloesend/`, `georeferenziert/*.jpg`, `*.tif`) sind ignoriert, werden von den Skripten aber lokal gebraucht.
 - Online-Version existiert als claude.ai-Artifact „Luftbildatlas Lärz" (enthält dort private Ebenen – nicht diese Fassung).
 
 ## Offene Ideen
