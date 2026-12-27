@@ -68,6 +68,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 /* Layer rows */
 .row{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;position:relative}
 .row.sel{background:var(--sel)}
+.stand{margin-bottom:6px;padding:6px 8px;border-left:3px solid var(--accent);background:var(--sel)}
 .vorgruppe{margin-top:6px}
 .vorgruppe summary{cursor:pointer;padding:8px;font-weight:500;font-size:13px}
 .row label{display:flex;flex-direction:column;min-width:0;cursor:pointer}
@@ -144,8 +145,8 @@ table.q td:first-child,table.q th:first-child{text-align:left}
     <div class="zoom">
       <button id="zin" aria-label="Hineinzoomen">+</button>
       <button id="zout" aria-label="Herauszoomen">&minus;</button>
-      <button id="zhome" title="Auf den Airpark zentrieren">&loz;</button>
       <button id="zall" title="Gesamter Flugplatz" aria-label="Gesamter Flugplatz">&#9974;</button>
+      <button id="zhome" title="Airpark" aria-label="Airpark">A</button>
       <button id="zfusion" title="Fusion-Gelände" aria-label="Fusion-Gelände">F</button>
     </div>
     <div class="hud">
@@ -206,13 +207,14 @@ table.q td:first-child,table.q th:first-child{text-align:left}
           <button class="b" data-preset="reliefh">Gel&auml;nde &uuml;ber heute</button>
           <button class="b" data-preset="topo">Topo + Grundst&uuml;cke</button>
           <button class="b" data-preset="google">Google Satellite</button>
+          <button class="b" data-preset="satellit">Satellit aktuell</button>
         </div>
       </div>
       <div class="sec">
         <h2>Anleitung</h2>
         <div class="note" style="line-height:1.6">
           <b>Karte bewegen</b> &ndash; Maus ziehen oder mit zwei Fingern wischen. Mausrad oder Pinch zum Zoomen.<br>
-          <b>Ebenen</b> &ndash; Im Abschnitt oben k&ouml;nnen Kartenebenen per Checkbox ein- und ausgeblendet werden. Der Schieberegler steuert die Durchsichtigkeit. &Uuml;ber <b>&uarr;&darr;</b> &auml;ndern Sie die Zeichenreihenfolge, &uuml;ber <b>i</b> sehen Sie die Herkunft der Daten. Die Liste ist geordnet: oben Kataster, Gel&auml;nde und alte Karten, dann die Luftbilder nach Datum, unten heutige Karten und Luftbilder. Was weiter oben steht, liegt auf der Karte vorn.<br>
+          <b>Ebenen</b> &ndash; Im Abschnitt oben k&ouml;nnen Kartenebenen per Checkbox ein- und ausgeblendet werden. Bei &bdquo;Flurst&uuml;cke + Geb&auml;ude&ldquo; und &bdquo;Satellit aktuell&ldquo; zeigt <b>i</b> auch Bildstand, Abrufzeit und ob die gespeicherte Karte einspringt. Der Schieberegler steuert die Durchsichtigkeit. &Uuml;ber <b>&uarr;&darr;</b> &auml;ndern Sie die Zeichenreihenfolge, &uuml;ber <b>i</b> sehen Sie die Herkunft der Daten. Die Liste ist geordnet: oben Kataster, Gel&auml;nde und alte Karten, dann die Luftbilder nach Datum, unten heutige Karten und Luftbilder. Was weiter oben steht, liegt auf der Karte vorn.<br>
           <b>Hochaufgel&ouml;ste Scans</b> &ndash; Erscheinen nur mit dem Airpark-Link. Das Ger&auml;t merkt sich den Zugang. Kleinere Vorschaubilder derselben Tage stehen dann unten in der Gruppe &bdquo;Vorschauen&ldquo;.<br>
           <b>Anpassen</b> &ndash; Bei einigen Ebenen (alle Luftbilder au&szlig;er dem heutigen) kann die Position manuell korrigiert werden: Klicken Sie &bdquo;Anpassen&ldquo; und verschieben Sie mit den Reglern oder Pfeiltasten.<br>
           <b>Messen</b> &ndash; Klicken Sie &bdquo;Messen&ldquo; in der Werkzeugleiste (oder Taste <b>M</b>). Klicken Sie auf die Karte um Messpunkte zu setzen &ndash; die Entfernung zwischen den Punkten wird in Metern angezeigt. Doppelklick beendet die Messung.<br>
@@ -295,7 +297,7 @@ table.q td:first-child,table.q th:first-child{text-align:left}
         </div>
       </div>
       <div class="sec note"><b>Nutzung:</b> Nur f&uuml;r den Gebrauch im Airpark und f&uuml;r historische Zwecke. Link, Bilder und Exporte bitte nicht weitergeben.</div>
-      <div class="sec note">Quellen: NCAP (US7/0094/C, Frames 3054, 4053, 4071; &copy; National Collection of Aerial Photography) &middot; Luftbild-Vollscans 1944, 1945, 1990, 1995: &copy; GeoBasis-DE/M-V 2026 &middot; DOP, DOP 1953, DOP 1991, ALKIS, TK25, DTK25, DGM &copy; GeoBasis-DE/M-V (CC BY 4.0) &middot; Historische Luftbilder 1944 und 08.04.1945: LAiV M-V, &copy; GeoBasis-DE/MV 2026, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (Quelle verändert: entzerrt und mosaikiert) &middot; TopPlusOpen, Sentinel-2 &copy; BKG (dl-de/by-2-0) &middot; basemap.de &copy; BKG / OSM-Mitwirkende &middot; Google Satellite &copy; Google. Keine Kampfmittelauskunft &ndash; für Bauvorhaben gilt allein die Auskunft des MBD M-V (LPBK M-V).</div>
+      <div class="sec note">Quellen: NCAP (US7/0094/C, Frames 3054, 4053, 4071; &copy; National Collection of Aerial Photography) &middot; Luftbild-Vollscans 1944, 1945, 1990, 1995: &copy; GeoBasis-DE/M-V 2026 &middot; DOP, DOP 1953, DOP 1991, ALKIS, TK25, DTK25, DGM &copy; GeoBasis-DE/M-V (CC BY 4.0) &middot; Historische Luftbilder 1944 und 08.04.1945: LAiV M-V, &copy; GeoBasis-DE/MV 2026, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (Quelle verändert: entzerrt und mosaikiert) &middot; TopPlusOpen, Sentinel-2 &copy; BKG (dl-de/by-2-0) &middot; Satellit aktuell: enth&auml;lt modifizierte Copernicus-Sentinel-Daten, &uuml;ber Microsoft Planetary Computer &middot; basemap.de &copy; BKG / OSM-Mitwirkende &middot; Google Satellite &copy; Google. Keine Kampfmittelauskunft &ndash; für Bauvorhaben gilt allein die Auskunft des MBD M-V (LPBK M-V).</div>
       <div class="sec note" style="margin-top:8px;border-top:1px solid var(--line);padding-top:8px">Erstellt von soenke.bartling@gmail.com mit Claude, Cursor und Grok.</div>
     </div>
   </aside>
@@ -373,12 +375,80 @@ function buildGoogleTiles(container){
     }
 }
 
+// ── Live-Dienste ──────────────────────────────────────────────────────
+// Fällt ein Dienst aus, bleibt der gespeicherte Stand sichtbar.
+const holen=async(url,opt={},ms=45000)=>{
+  const ab=new AbortController(),uhr=setTimeout(()=>ab.abort(),ms);
+  try{const r=await fetch(url,{...opt,signal:ab.signal});if(!r.ok)throw new Error('HTTP '+r.status);
+    return opt.method?await r.json():await r.blob()}finally{clearTimeout(uhr)}};
+function setzeSub(L,text){L.sub=text;const s=L.row?.querySelector('.sub');if(s)s.textContent=text}
+// Zeile „Stand“ in der Info (i): Aufnahme/Datenstand, Abruf, Rückfall
+const jetzt=()=>new Date().toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+' Uhr';
+function setzeStand(L,aufnahme,abruf,rueckfall){
+  L.stand=`<b>Bildstand:</b> ${aufnahme}<br><b>Abgerufen:</b> ${abruf}<br><b>Rückfall auf gespeicherte Karte:</b> ${rueckfall}`;
+  const d=L.row?.querySelector('.stand');if(d)d.innerHTML=L.stand}
+const ALKISSTAND='04.11.2026';let alkisZeit='',alkisVersuch='';
+function alkisStand(){
+  const L=LAYERS.find(l=>l.id==='alkis');if(!L?._kac)return;
+  const s=L._kac.filter(k=>!k.img.hidden),ok=s.filter(k=>k.ok).length,fehl=s.filter(k=>k.fehl||(!k.ok&&!k.live)).length,offen=s.length-ok-fehl;
+  if(!s.length)return;
+  const alt='gespeicherter Stand vom '+ALKISSTAND;
+  setzeStand(L,ok===s.length?'aktueller Datenstand des Landes (kein Luftbild, daher kein Aufnahmedatum)':ok?`teils aktueller Datenstand des Landes, teils ${alt}`:alt,
+    [ok?alkisZeit:'',fehl&&alkisVersuch?'letzter Versuch am '+alkisVersuch+' fehlgeschlagen':'',offen?'läuft noch …':''].filter(Boolean).join(', '),
+    fehl?`ja, ${fehl} von ${s.length} sichtbaren Kacheln`:offen?'vorläufig, bis der Abruf fertig ist':'nein');
+  setzeSub(L,ok===s.length?'ALKIS, live':ok?'ALKIS, teils live':'ALKIS, Stand '+ALKISSTAND);
+}
+// Kataster: gespeicherte Kachel durch den aktuellen Stand ersetzen. Mit Rand abrufen und ihn abschneiden wie in fetch_geobasis.py
+const alkisSchlange=[];let alkisAktiv=0,alkisFehler=0;
+function alkisLive(k){if(k.live||alkisFehler>2)return;k.live=true;alkisSchlange.push(k);alkisWeiter()}
+async function alkisWeiter(){
+  if(alkisAktiv>1||!alkisSchlange.length)return;
+  const k=alkisSchlange.shift();alkisAktiv++;
+  try{
+    const m=GEB.s/4,px=1583,rand=100,rm=60,x=Math.round((k.x-GEB.x0)/m)*m+GEB.x0,y=Math.round((k.y-GEB.y0)/m)*m+GEB.y0;
+    const e=348600+x,n=5909100-y,w=px+2*rand;
+    const b=await createImageBitmap(await holen('https://www.geodaten-mv.de/dienste/alkis_wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap'
+      +'&LAYERS=adv_alkis_flurstuecke,adv_alkis_gebaeude&STYLES=Gelb,Gelb&CRS=EPSG:25833'
+      +`&BBOX=${e-rm},${n-m-rm},${e+m+rm},${n+rm}&WIDTH=${w}&HEIGHT=${w}&FORMAT=image/png&TRANSPARENT=TRUE`));
+    const c=document.createElement('canvas');c.width=c.height=px;const g=c.getContext('2d');g.drawImage(b,-rand,-rand);b.close();
+    const d=g.getImageData(0,0,px,px).data;let voll=0;for(let i=3;i<d.length;i+=4*7)if(d[i]>0)voll++;
+    if(!voll)throw new Error('leeres Bild');
+    const bild=await new Promise(ok=>c.toBlob(ok,'image/png'));
+    k.img.src=URL.createObjectURL(bild);alkisFehler=0;k.ok=true;k.fehl=false;alkisZeit=jetzt();
+  }catch(e){alkisFehler++;k.fehl=true;alkisVersuch=jetzt();setTimeout(()=>{k.live=false;alkisFehler=0},60000)}  // frühestens nach einer Minute neu versuchen
+  alkisAktiv--;alkisStand();alkisWeiter();
+}
+// Satellit: neueste Aufnahme mit wenig Wolken suchen und im Kartenraster (EPSG:25833) abrufen
+async function satLive(L){
+  await null;  // beim Seitenstart erst das restliche Skript laufen lassen
+  const PC='https://planetarycomputer.microsoft.com/api/',mosaik='sentinel2_2024.jpg?v='+BILDSTAND;
+  if(!L._img.getAttribute('src'))L._img.src=mosaik;  // bis das neue Bild da ist
+  toast('Satellitenbild wird geladen …');
+  setzeStand(L,'Jahresmosaik 2024, neuestes Bild wird gesucht …','läuft noch …','vorläufig, bis der Abruf fertig ist');
+  try{
+    const f=await holen(PC+'stac/v1/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      collections:['sentinel-2-l2a'],bbox:[12.70,53.28,12.78,53.33],limit:1,
+      query:{'eo:cloud_cover':{lt:10},'s2:mgrs_tile':{eq:'33UUV'}},sortby:[{field:'datetime',direction:'desc'}]})},20000);
+    const s=f.features[0],e=348600+GEB.x0,n=5909100-GEB.y0;
+    const b=await holen(PC+`data/v1/item/bbox/${e},${n-GEB.s},${e+GEB.s},${n}/1520x1520.png?collection=sentinel-2-l2a&item=${encodeURIComponent(s.id)}`
+      +'&assets=visual&asset_bidx=visual%7C1,2,3&nodata=0&coord_crs=epsg:25833&dst_crs=epsg:25833&resampling=bilinear');
+    L._img.src=URL.createObjectURL(b);
+    const tag=new Date(s.properties.datetime).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Europe/Berlin'});
+    setzeSub(L,'Sentinel-2, Aufnahme vom '+tag);
+    setzeStand(L,'aufgenommen am '+tag+`, ${Math.round(s.properties['eo:cloud_cover'])} % Wolken in der Gesamtaufnahme`,jetzt(),'nein');toast('Satellitenbild vom '+tag);
+  }catch(e){
+    L._img.src=mosaik;setTimeout(()=>{L._geladen=false},60000);  // frühestens nach einer Minute neu versuchen
+    setzeSub(L,'Sentinel-2, gespeichertes Mosaik 2024');
+    setzeStand(L,'Jahresmosaik 2024, gespeichert am 04.11.2026','Versuch am '+jetzt()+' fehlgeschlagen','ja');toast('Satellitendienst nicht erreichbar, Mosaik 2024 wird gezeigt');
+  }
+}
+
 // ── Ebenen-Definition ─────────────────────────────────────────────────
 const LAYERS=[
   {id:'google',name:'Google Satellite',sub:'live',kind:'google',on:false,op:1,adj:false,sw:'#4285f4',
    desc:'Aktuelle Satellitenbilder von Google. Werden live geladen (Internetverbindung nötig). Aktualität regional unterschiedlich. Keine eigene Georeferenzierung.'},
-  {id:'heute',name:'Luftbild heute',sub:'DOP M-V, 0.6 m/px',kacheln:{ordner:'dop_heute',n:4,endung:'jpg'},kind:'full',on:true,op:1,adj:false,sw:'#6a8f4e',
-   desc:'Digitales Orthophoto des Landes M-V, aus aktueller Befliegung des LAiV. 0,6 m/px. Amtlich georeferenziert, Lagegenauigkeit besser als 0,5 m. Quelle: GeoBasis-DE/M-V (CC BY 4.0).'},
+  {id:'heute',name:'Luftbild heute',sub:'DOP M-V, 02.07.2025',kacheln:{ordner:'dop_heute',n:4,endung:'jpg'},kind:'full',on:true,op:1,adj:false,sw:'#6a8f4e',
+   desc:'Digitales Orthophoto des Landes M-V, aufgenommen am 02.07.2025 (Bildflug 2025, im Dezember 2026 der neueste). 0,6 m/px. Amtlich georeferenziert, Lagegenauigkeit besser als 0,5 m. Quelle: GeoBasis-DE/M-V (CC BY 4.0).'},
   {id:'s2_2024',name:'Sentinel-2 (2024)',sub:'BKG, 10 m/px',src:'sentinel2_2024.jpg',kind:'full',on:false,op:1,adj:false,sw:'#2e7d32',
    desc:'ESA-Satellit Sentinel-2, Jahresmosaik 2024 des BKG. 10 m Bodenauflösung. Aktualisierbar per: python3 skripte/fetch_geobasis.py --update (aus dem Repo-Wurzelverzeichnis). Quelle: BKG (dl-de/by-2-0).'},
   {id:'s2_2022',name:'Sentinel-2 (2022)',sub:'BKG, 10 m/px',src:'sentinel2_2022.jpg',kind:'full',on:false,op:1,adj:false,sw:'#388e3c',
@@ -387,6 +457,8 @@ const LAYERS=[
    desc:'Sentinel-2 Jahresmosaik 2020. 10 m Bodenauflösung. Quelle: BKG (dl-de/by-2-0).'},
   {id:'s2_2018',name:'Sentinel-2 (2018)',sub:'BKG, 10 m/px',src:'sentinel2_2018.jpg',kind:'full',on:false,op:1,adj:false,sw:'#4caf50',
    desc:'Sentinel-2 Jahresmosaik 2018 (frühestes verfügbares). 10 m Bodenauflösung. Quelle: BKG (dl-de/by-2-0).'},
+  {id:'s2_live',name:'Satellit aktuell',sub:'Sentinel-2, live, 10 m/px',kind:'full',live:satLive,on:false,op:1,adj:false,sw:'#1b5e20',
+   desc:'Neuestes wolkenarmes Bild des ESA-Satelliten Sentinel-2, wird beim Einschalten live geladen (Internetverbindung nötig). Neue Aufnahmen gibt es alle paar Tage, im Winter oft wochenlang keine ohne Wolken. 10 m Bodenauflösung: Felder, Wald und große Baustellen sind erkennbar, einzelne Häuser kaum. Ohne Verbindung erscheint das Jahresmosaik 2024. Quelle: enthält modifizierte Copernicus-Sentinel-Daten, bereitgestellt über Microsoft Planetary Computer.'},
   {id:'osm',name:'basemap.de / OSM',sub:'BKG',src:'osm.jpg',kind:'full',on:false,op:1,adj:false,sw:'#7eb852',
    desc:'basemap.de des BKG, basierend auf OpenStreetMap-Daten. Vektordaten, Genauigkeit variiert je nach Beitragenden. Quelle: BKG / OSM-Mitwirkende (dl-de/by-2-0).'},
   {id:'topo',name:'Topographische Karte',sub:'BKG TopPlusOpen',src:'topo_bkg.jpg',kind:'full',on:false,op:1,adj:false,sw:'#ff7043',
@@ -412,12 +484,12 @@ const LAYERS=[
   {id:'dgm',name:'Geländemodell',sub:'DGM Schummerung',src:'dgm.png',kind:'full',on:false,op:.7,adj:false,sw:'#4e342e',
    desc:'Digitales Geländemodell als Schummerungsdarstellung. Aus Laserscanning (LiDAR), Bodenauflösung 1-2 m. Zeigt Geländeformen, Senken und Erhebungen. Quelle: GeoBasis-DE/M-V (CC BY 4.0).'},
   {id:'alkis',name:'Flurstücke + Gebäude',sub:'ALKIS',kacheln:{ordner:'alkis',n:4,endung:'png'},kind:'full',on:true,op:1,adj:false,sw:'#e8d000',
-   desc:'Amtliches Liegenschaftskataster (ALKIS): Flurstücksgrenzen und Gebäudegrundrisse. Amtlich georeferenziert. Quelle: GeoBasis-DE/M-V (CC BY 4.0).'}
+   desc:'Amtliches Liegenschaftskataster (ALKIS): Flurstücksgrenzen und Gebäudegrundrisse. Amtlich georeferenziert. Der gespeicherte Stand vom 04.11.2026 erscheint sofort und wird im sichtbaren Bereich durch den aktuellen Stand vom Landesserver ersetzt, sofern dieser antwortet. Quelle: GeoBasis-DE/M-V (CC BY 4.0).'}
 ];
 function restoreState(L){const s=store[L.id];if(s){L.on=s.on??L.on;L.op=s.op??L.op;L.a=s.a}L.a=L.a||{dx:0,dy:0,rot:0,sc:100};
   if(L.kind==='frame'&&!L.f)L.f=D.frames[L.id]}
 // Zeichenreihenfolge von unten nach oben; in der Liste steht sie umgekehrt: Kataster und alte Karten, Luftbilder nach Datum, heutige Karten
-const ORDNUNG=['google','heute','s2_2024','s2_2022','s2_2020','s2_2018','osm','topo','dtk25','s950423','1991','s900826','1953',
+const ORDNUNG=['google','heute','s2_2024','s2_2022','s2_2020','s2_2018','s2_live','osm','topo','dtk25','s950423','1991','s900826','1953',
   'lb450411','s450411','lb450408','s450408','lb440528','s440528','lb440510','tk25ddr','tk25m','dgm','alkis'],ORDV=2;
 function sortByStoredOrder(){
   // Selbst sortierte Reihenfolge gilt nur, wenn sie zur aktuellen Ebenenliste gehört (ORDV); fehlende Ebenen kommen an ihren Standardplatz
@@ -506,12 +578,15 @@ function zeigeKacheln(L){
   for(const k of L._kac){
     const sicht=k.x<x1&&k.x+k.s>x0&&k.y<y1&&k.y+k.s>y0;
     if(sicht&&!k.img.getAttribute('src'))k.img.src=k.url;
+    if(sicht&&L.id==='alkis')alkisLive(k);
     k.img.hidden=!sicht;
   }
+  if(L.id==='alkis')alkisStand();
 }
 function applyLayer(L){
   L.el.hidden=!L.on;L.el.style.opacity=L.op;
-  if(L.on&&L._img&&!L._img.getAttribute('src'))L._img.src=L.src+(L.src.includes('?')||L.src.startsWith('data:')||L.src.startsWith('blob:')?'':'?v='+BILDSTAND);
+  if(L.on&&L.live&&!L._geladen){L._geladen=true;L.live(L)}
+  if(L.on&&L._img&&L.src&&!L._img.getAttribute('src'))L._img.src=L.src+(L.src.includes('?')||L.src.startsWith('data:')||L.src.startsWith('blob:')?'':'?v='+BILDSTAND);
   zeigeKacheln(L);zeigeScan(L);if(inGruppe(L))gruppeZahl();
   if(L.kind==='google'&&L.on&&!L._loaded){buildGoogleTiles(L.el);L._loaded=true}
   if(L.adj){const a=L.a,[cx,cy]=centerOf(L);
@@ -558,7 +633,7 @@ function makeRow(L){
      <span class="reord"><button data-up="${L.id}" title="Nach oben">&uarr;</button><button data-dn="${L.id}" title="Nach unten">&darr;</button></span>
    </span>
    <input type="range" id="op_${L.id}" min="0" max="1" step="0.05" value="${L.op}" aria-label="Deckkraft ${L.name}">
-   <div class="ldesc" id="${descId}" hidden>${L.desc||''}</div>`;
+   <div class="ldesc" id="${descId}" hidden>${L.live||L.id==='alkis'?`<div class="stand">${L.stand||'Bildstand und Abruf erscheinen hier nach dem Einschalten.'}</div>`:''}${L.desc||''}</div>`;
   host.appendChild(r);
   r.querySelector('input[type=checkbox]').onchange=e=>{L.on=e.target.checked;applyLayer(L);persist(L)};
   r.querySelector('input[type=range]').oninput=e=>{L.op=+e.target.value;applyLayer(L);persist(L)};
@@ -744,6 +819,7 @@ const PRE={
  'heute':   {...allOff,heute:[1,1],alkis:[1,1]},
  'topo':    {...allOff,topo:[1,1],alkis:[1,.6]},
  'google':  {...allOff,google:[1,1],alkis:[1,.7]},
+ 'satellit':{...allOff,s2_live:[1,1],alkis:[1,.7]},
  // Luftbilder nach Datum
  '1944':    {...allOff,heute:[1,1],s440528:[1,1]},
  '1945vor': {...allOff,heute:[1,1],s450408:[1,1]},

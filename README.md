@@ -114,6 +114,12 @@ python3 skripte/scans_verschluesseln.py   # Kacheln erzeugen und verschlüsseln 
 
 Die Kriegsbilder übernehmen die Lage aus dem Blockausgleich der Vorschaubilder. Die Bilder von 1990 und 1995 sind gegen DOP 1991 eingepasst; an zurückgehaltenen Punkten liegt der Abstand im Median bei 2,3-3,1 m, im 90-%-Wert bei 6-9 m.
 
+### Live-Dienste
+
+- **Flurstücke + Gebäude**: Der gespeicherte Stand erscheint sofort, sichtbare Kacheln werden durch den aktuellen Stand vom WMS des Landes ersetzt.
+- **Satellit aktuell**: neueste Sentinel-2-Aufnahme mit unter 10 % Wolken, über Microsoft Planetary Computer; Rückfall auf das Mosaik 2024.
+- **Google Satellite**: live geladen.
+
 ## Koordinatensystem
 
 - ETRS89 / UTM Zone 33N (EPSG:25833)
